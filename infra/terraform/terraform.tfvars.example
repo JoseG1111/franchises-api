@@ -1,0 +1,7 @@
+atlas_org_id = "your-atlas-organization-id"
+db_password  = "change-me-strong-password"
+
+# Optional overrides
+# region        = "US_EAST_1"
+# instance_size = "M0"
+# allowed_cidrs = ["203.0.113.10/32"]
