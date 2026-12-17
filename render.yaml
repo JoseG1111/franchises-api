@@ -1,0 +1,15 @@
+# Render Blueprint: deploys the API from the Dockerfile.
+# MONGODB_URI is set in the Render dashboard (value from `terraform output -raw mongodb_uri`).
+services:
+  - type: web
+    name: franchises-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: MONGODB_URI
+        sync: false

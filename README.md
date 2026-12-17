@@ -1,5 +1,7 @@
 # Franchises API
 
+[![CI](https://github.com/JoseG1111/franchises-api/actions/workflows/ci.yml/badge.svg)](https://github.com/JoseG1111/franchises-api/actions/workflows/ci.yml)
+
 API REST reactiva para gestionar franquicias, sus sucursales y los productos ofertados en cada sucursal.
 
 ## Tecnologías
@@ -140,6 +142,20 @@ mvn test
 
 Los tests de integración levantan un **MongoDB embebido**, por lo que no necesitan Docker ni una base de datos instalada. La primera ejecución descarga el binario de MongoDB (~70 MB).
 
+Prueba de humo contra una instancia en ejecución (local o desplegada):
+
+```bash
+./scripts/smoke-test.sh http://localhost:8080
+```
+
+### Integración continua
+
+GitHub Actions (`.github/workflows/ci.yml`) ejecuta en cada push:
+
+1. `mvn verify` con los tests;
+2. la construcción de la imagen Docker y `docker compose up`, con la prueba de humo contra la API levantada;
+3. `terraform fmt`, `init` y `validate` sobre `infra/terraform`.
+
 ## Persistencia en la nube con Terraform (MongoDB Atlas)
 
 `infra/terraform` crea en MongoDB Atlas:
@@ -174,6 +190,17 @@ Usa ese valor como `MONGODB_URI`, ya sea en `.env` para Docker Compose o en el s
 
 Para eliminar la infraestructura: `terraform destroy`.
 
+## Despliegue en la nube (Render + MongoDB Atlas)
+
+La API se despliega en [Render](https://render.com) a partir del `Dockerfile` usando el blueprint `render.yaml`, y se conecta al clúster de Atlas creado con Terraform.
+
+1. Crea la base de datos con Terraform (sección anterior) y copia la salida de `terraform output -raw mongodb_uri`.
+2. En Render, ve a **New → Blueprint** y selecciona este repositorio.
+3. Cuando lo pida, pega la cadena de conexión en la variable `MONGODB_URI` y confirma.
+4. Render construye la imagen, verifica `/actuator/health` y publica la API en `https://<servicio>.onrender.com`. Cada push a `main` la vuelve a desplegar.
+
+> En el plan gratuito de Render el servicio se suspende tras 15 minutos sin tráfico, así que la primera petición después de eso tarda unos segundos.
+
 ## Estructura del proyecto
 
 ```
@@ -186,5 +213,7 @@ src/main/java/com/franchises/api
 ├── mapper/       # Conversión modelo -> DTO
 └── exception/    # Excepciones de dominio y manejador global
 infra/terraform/  # Aprovisionamiento de MongoDB Atlas
-Dockerfile, docker-compose.yml
+Dockerfile, docker-compose.yml, render.yaml
+scripts/smoke-test.sh  # Prueba end-to-end contra una API en ejecución
+.github/workflows/     # CI
 ```

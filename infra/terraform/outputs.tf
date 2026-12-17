@@ -11,6 +11,7 @@ output "connection_string_srv" {
 output "mongodb_uri" {
   description = "Full MONGODB_URI for the application."
   sensitive   = true
+
   value = format(
     "mongodb+srv://%s:%s@%s/%s?retryWrites=true&w=majority",
     var.db_username,
