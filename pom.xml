@@ -20,6 +20,7 @@
     <properties>
         <java.version>21</java.version>
         <springdoc.version>2.6.0</springdoc.version>
+        <flapdoodle.version>4.18.0</flapdoodle.version>
     </properties>
 
     <dependencies>
@@ -59,6 +60,12 @@
             <artifactId>reactor-test</artifactId>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>de.flapdoodle.embed</groupId>
+            <artifactId>de.flapdoodle.embed.mongo.spring3x</artifactId>
+            <version>${flapdoodle.version}</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
@@ -89,4 +96,34 @@
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <!--
+            Embedded MongoDB (used by the integration tests) only knows the Linux distributions
+            that MongoDB publishes binaries for. On Linux x86_64 we pin the Ubuntu 24.04 build,
+            which runs on any modern glibc distribution (newer Ubuntu, Debian, Fedora, ...).
+        -->
+        <profile>
+            <id>embedded-mongo-linux</id>
+            <activation>
+                <os>
+                    <name>Linux</name>
+                    <arch>amd64</arch>
+                </os>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <configuration>
+                            <systemPropertyVariables>
+                                <de.flapdoodle.os.override>Linux|X86_64|Ubuntu|Ubuntu_24_04</de.flapdoodle.os.override>
+                            </systemPropertyVariables>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>
