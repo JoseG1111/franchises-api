@@ -98,6 +98,19 @@ curl -s $API/$FID/top-stock-products
 curl -s -X DELETE $API/$FID/branches/$BID/products/$PID
 ```
 
+### Colección de Postman
+
+`postman/franchises-api.postman_collection.json` contiene todos los endpoints con tests automáticos:
+
+- **Flujo principal**: crea una franquicia con sucursales y productos, modifica stock y nombres, elimina un producto y consulta el producto con más stock por sucursal.
+- **Casos de error**: 400 (validación y JSON mal formado), 404 (recursos inexistentes) y 409 (nombres duplicados).
+
+Para usarla:
+
+1. En Postman, ve a **Import** y selecciona el archivo.
+2. Ajusta la variable de colección `baseUrl`: por defecto apunta a la API desplegada; para local usa `http://localhost:8080`.
+3. Ejecuta las peticiones en orden, o la colección completa con **Run collection**. Cada petición guarda los IDs que necesitan las siguientes.
+
 Ejemplo de error:
 
 ```json
@@ -222,4 +235,5 @@ infra/terraform/  # Aprovisionamiento de MongoDB Atlas
 Dockerfile, docker-compose.yml, render.yaml
 scripts/smoke-test.sh  # Prueba end-to-end contra una API en ejecución
 .github/workflows/     # CI
+postman/               # Colección de Postman
 ```
