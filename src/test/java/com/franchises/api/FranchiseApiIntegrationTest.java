@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.reactive.AutoConfigureWebTestClient;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.mongodb.core.ReactiveMongoTemplate;
+import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.http.HttpStatus;
 import org.springframework.test.web.reactive.server.WebTestClient;
 
@@ -33,7 +34,7 @@ class FranchiseApiIntegrationTest {
 
     @BeforeEach
     void cleanDatabase() {
-        mongoTemplate.remove(new org.springframework.data.mongodb.core.query.Query(), "franchises").block();
+        mongoTemplate.remove(new Query(), "franchises").block();
     }
 
     @Test

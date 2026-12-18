@@ -65,9 +65,11 @@ Base: `/api/v1/franchises`. Documentación interactiva: `http://localhost:8080/s
 | `PATCH` | `/{franchiseId}/branches/{branchId}/products/{productId}/name` | Actualizar el nombre de un producto |
 | `GET` | `/{franchiseId}/top-stock-products` | Producto con más stock de cada sucursal de la franquicia |
 
-Health check: `GET /actuator/health`.
+Health check: `GET /actuator/health`. La raíz `/` redirige a Swagger UI.
 
 ### Ejemplo de uso
+
+Requiere `curl` y `jq`.
 
 ```bash
 API=http://localhost:8080/api/v1/franchises
@@ -204,8 +206,6 @@ La API se despliega en [Render](https://render.com) a partir del `Dockerfile` us
 2. En Render, ve a **New → Blueprint** y selecciona este repositorio.
 3. Cuando lo pida, pega la cadena de conexión en la variable `MONGODB_URI` y confirma.
 4. Render construye la imagen, verifica `/actuator/health` y publica la API en `https://<servicio>.onrender.com`. Cada push a `main` la vuelve a desplegar.
-
-> En el plan gratuito de Render el servicio se suspende tras 15 minutos sin tráfico, así que la primera petición después de eso tarda unos segundos.
 
 ## Estructura del proyecto
 
