@@ -154,6 +154,20 @@ class FranchiseApiIntegrationTest {
                 .exchange().expectStatus().isBadRequest();
     }
 
+    @Test
+    void rootRedirectsToSwaggerAndUnknownRoutesReturnNotFound() {
+        client.get().uri("/").exchange()
+                .expectStatus().isTemporaryRedirect()
+                .expectHeader().location("/swagger-ui.html");
+
+        client.get().uri("/does-not-exist").exchange()
+                .expectStatus().isNotFound()
+                .expectBody().jsonPath("$.status").isEqualTo(404);
+
+        client.put().uri(BASE).bodyValue(Map.of("name", "X")).exchange()
+                .expectStatus().isEqualTo(HttpStatus.METHOD_NOT_ALLOWED);
+    }
+
     private FranchiseResponse createFranchise(String name) {
         return client.post().uri(BASE).bodyValue(Map.of("name", name))
                 .exchange().expectStatus().isCreated()
