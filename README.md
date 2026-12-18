@@ -2,6 +2,12 @@
 
 [![CI](https://github.com/JoseG1111/franchises-api/actions/workflows/ci.yml/badge.svg)](https://github.com/JoseG1111/franchises-api/actions/workflows/ci.yml)
 
+**API desplegada:** https://franchises-api-ovgl.onrender.com
+- Swagger UI: https://franchises-api-ovgl.onrender.com/swagger-ui.html
+- Health: https://franchises-api-ovgl.onrender.com/actuator/health
+
+> Está en el plan gratuito de Render: tras 15 minutos sin tráfico el servicio se suspende y la primera petición puede tardar unos 30-60 segundos.
+
 API REST reactiva para gestionar franquicias, sus sucursales y los productos ofertados en cada sucursal.
 
 ## Tecnologías
